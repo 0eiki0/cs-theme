@@ -1531,3 +1531,24 @@ body:has(.topic-post iframe.cs-cal-frame) {
     animation: none;
   }
 }
+
+// ---------- Kopfzeile: Punkt am Menü (☰) bei ungelesenen Beiträgen ----------
+// Body-Klasse kommt aus lib/unread-menu-dot.js
+body.cs-has-unread .d-header .hamburger-dropdown .icon {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0.3em;
+    right: 0.3em;
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--tertiary);
+    border: 2px solid var(--header_background);
+    box-sizing: content-box;
+    pointer-events: none;
+    animation: cs-badge-pulse 2s ease-in-out infinite;
+  }
+}

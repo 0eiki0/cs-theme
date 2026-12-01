@@ -6,6 +6,7 @@ import startTeamHeartbeat from "../lib/team-heartbeat";
 import setupGuestPopup from "../lib/guest-popup";
 import createUnreadSectionLink from "../lib/unread-section-link";
 import unreadCounter from "../lib/unread-counter";
+import setupUnreadMenuDot from "../lib/unread-menu-dot";
 import CalendarBanner from "../components/calendar-banner";
 import UpcomingEvents from "../components/upcoming-events";
 import CalendarModal from "../components/calendar-modal";
@@ -214,6 +215,10 @@ export default apiInitializer((api) => {
         topicTrackingState: api.container.lookup("service:topic-tracking-state"),
         router: api.container.lookup("service:router"),
       });
+    }
+
+    if (settings.unread_menu_dot) {
+      setupUnreadMenuDot(api);
     }
   }
 

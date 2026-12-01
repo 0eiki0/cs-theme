@@ -26,6 +26,13 @@ class UnreadCounter {
   again = false;
   lastLoad = 0;
   changeTimer = null;
+  listeners = [];
+
+  // Wird bei jeder Änderung des Zählers aufgerufen (z. B. Punkt am Menü)
+  onChange(callback) {
+    this.listeners.push(callback);
+    callback(this.count);
+  }
 
   start({ messageBus, topicTrackingState, router }) {
     if (this.started) {
@@ -83,6 +90,7 @@ class UnreadCounter {
         const list = result?.topic_list;
         this.count = list?.topics?.length || 0;
         this.hasMore = !!list?.more_topics_url;
+        this.listeners.forEach((callback) => callback(this.count));
       })
       .catch(() => {
         // Beim nächsten Anlass erneut versuchen

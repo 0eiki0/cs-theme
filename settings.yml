@@ -208,6 +208,11 @@ sidebar_unread_mode:
     - verfolgt
   description: "alle = wie im alten Forum: alle Themen mit Beiträgen, die man noch nicht gelesen hat (ab dem ersten Besuch im neuen Forum). verfolgt = Discourse-Standard: neue Themen und ungelesene Antworten nur in verfolgten/beobachteten Themen."
 
+unread_menu_dot:
+  type: bool
+  default: true
+  description: "Punkt am Menü-Symbol (☰) in der Kopfzeile anzeigen, solange es ungelesene Beiträge gibt – v. a. für Handys, wo die Seitenleiste im Menü steckt. Nutzt denselben Zähler wie „Ungelesene Beiträge“."
+
 sidebar_unread_link_text:
   type: string
   default: "Ungelesene Beiträge"

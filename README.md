@@ -63,6 +63,7 @@ Voraussetzung: **Discourse 2026.8.0 oder neuer** (wegen der Icon-Auswahl in den 
 | `sidebar_unread_link` | Punkt „Ungelesene Beiträge“ ganz oben in der Seitenleiste, sobald es Neues gibt |
 | `sidebar_unread_mode` | `alle` = alles Ungelesene wie im alten Forum (Liste „Ungesehen“), `verfolgt` = Discourse-Standard |
 | `sidebar_unread_link_text` | Beschriftung dieses Punkts |
+| `unread_menu_dot` | Punkt am Menü-Symbol (☰) in der Kopfzeile, solange es ungelesene Beiträge gibt (v. a. auf dem Handy) |
 | `highlight_unread` | Neues hervorheben: ungelesene Themen, ungelesene Beiträge („Neu“), ungelesene Benachrichtigungen und Zähler am Avatar |
 | `corner_radius` | Eckenradius in px (0–24) |
 | `pixel_accent` | Gras-Block-Kante unter dem Banner |
