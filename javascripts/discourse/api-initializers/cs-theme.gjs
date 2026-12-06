@@ -7,6 +7,7 @@ import setupGuestPopup from "../lib/guest-popup";
 import createUnreadSectionLink from "../lib/unread-section-link";
 import unreadCounter from "../lib/unread-counter";
 import setupUnreadMenuDot from "../lib/unread-menu-dot";
+import MarkAllReadButton from "../components/mark-all-read-button";
 import CalendarBanner from "../components/calendar-banner";
 import UpcomingEvents from "../components/upcoming-events";
 import CalendarModal from "../components/calendar-modal";
@@ -205,21 +206,33 @@ export default apiInitializer((api) => {
     setupGuestPopup(api);
   }
 
+  const allUnreadMode = settings.sidebar_unread_mode !== "verfolgt";
+
   if (settings.sidebar_unread_link) {
     api.addCommunitySectionLink(createUnreadSectionLink);
+  }
 
-    // Zähler im Modus "alle" sofort starten und live halten
-    if (api.getCurrentUser() && settings.sidebar_unread_mode !== "verfolgt") {
-      unreadCounter.start({
-        messageBus: api.container.lookup("service:message-bus"),
-        topicTrackingState: api.container.lookup("service:topic-tracking-state"),
-        router: api.container.lookup("service:router"),
-      });
-    }
+  // Zähler im Modus "alle" sofort starten und live halten (für den
+  // Seitenleisten-Link und den Button "Alle als gelesen markieren")
+  if (
+    api.getCurrentUser() &&
+    allUnreadMode &&
+    (settings.sidebar_unread_link || settings.mark_all_read_button)
+  ) {
+    unreadCounter.start({
+      messageBus: api.container.lookup("service:message-bus"),
+      topicTrackingState: api.container.lookup("service:topic-tracking-state"),
+      router: api.container.lookup("service:router"),
+    });
+  }
 
-    if (settings.unread_menu_dot) {
-      setupUnreadMenuDot(api);
-    }
+  if (settings.sidebar_unread_link && settings.unread_menu_dot) {
+    setupUnreadMenuDot(api);
+  }
+
+  if (allUnreadMode && settings.mark_all_read_button) {
+    // Über der Liste "Ungelesene Beiträge" (/unseen)
+    api.renderInOutlet("before-topic-list", MarkAllReadButton);
   }
 
   // In der Liste "Ungesehen" ist jedes Thema ungelesen. Discourse liefert für

@@ -213,6 +213,21 @@ unread_menu_dot:
   default: true
   description: "Punkt am Menü-Symbol (☰) in der Kopfzeile anzeigen, solange es ungelesene Beiträge gibt – v. a. für Handys, wo die Seitenleiste im Menü steckt. Nutzt denselben Zähler wie „Ungelesene Beiträge“."
 
+mark_all_read_button:
+  type: bool
+  default: true
+  description: "In der Liste „Ungelesene Beiträge“ (Modus „alle“) oben einen Button „Alle als gelesen markieren“ anzeigen. Im Modus „verfolgt“ gibt es dafür schon den Discourse-Button „Verwerfen“."
+
+mark_all_read_text:
+  type: string
+  default: ""
+  description: "Beschriftung des Buttons. Leer = „Alle als gelesen markieren“."
+
+mark_all_read_confirm:
+  type: bool
+  default: true
+  description: "Vor dem Markieren nachfragen („Wirklich alle … als gelesen markieren?“)."
+
 sidebar_unread_link_text:
   type: string
   default: "Ungelesene Beiträge"

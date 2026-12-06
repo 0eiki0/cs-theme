@@ -68,6 +68,10 @@ en:
     login: "I already have an account – log in"
     reset_password: "Request a new password"
     later: "Later"
+  unread:
+    mark_all_read: "Mark all as read"
+    marking: "Marking …"
+    mark_all_read_confirm: "Really mark all unread posts as read?"
   calendar:
     banner_label: "Coming up:"
     starts: "starts"

@@ -72,6 +72,10 @@ de:
     login: "Ich habe schon ein Konto – anmelden"
     reset_password: "Neues Passwort anfordern"
     later: "Später"
+  unread:
+    mark_all_read: "Alle als gelesen markieren"
+    marking: "Wird markiert …"
+    mark_all_read_confirm: "Wirklich alle ungelesenen Beiträge als gelesen markieren?"
   calendar:
     banner_label: "Bald geht's los:"
     starts: "startet"

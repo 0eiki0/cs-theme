@@ -1552,3 +1552,15 @@ body.cs-has-unread .d-header .hamburger-dropdown .icon {
     animation: cs-badge-pulse 2s ease-in-out infinite;
   }
 }
+
+// ---------- Liste "Ungelesene Beiträge": Button "Alle als gelesen markieren" ----------
+// Komponente: components/mark-all-read-button.gjs
+.cs-mark-read {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 0.75em;
+
+  &__button .d-icon {
+    margin-right: 0.4em;
+  }
+}
